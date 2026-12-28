@@ -1,3 +1,4 @@
+import os
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -14,11 +15,14 @@ import matplotlib.pyplot as plt
 # Convert MNIST Image Files into a Tensor of 4-Dimensions (# of images, Height, Width, Color Channels)
 transform = transforms.ToTensor()
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATA_DIR = os.path.join(BASE_DIR, "..", "cnn_data")
+
 # Train Data
-train_data = datasets.MNIST(root='./cnn_data', train=True, download=True, transform=transform)
+train_data = datasets.MNIST(root=DATA_DIR, train=True, download=True, transform=transform)
 
 # Test Data
-test_data = datasets.MNIST(root='./cnn_data', train=False, download=True, transform=transform)
+test_data = datasets.MNIST(root=DATA_DIR, train=False, download=True, transform=transform)
 
 print(train_data)
 print(test_data)

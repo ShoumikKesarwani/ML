@@ -9,7 +9,7 @@ from torchvision import transforms
 
 # 1. Local extracted dataset path on D: drive
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR = os.path.join(BASE_DIR, "fsoco_data", "data")
+DATA_DIR = os.path.join(BASE_DIR, "..", "fsoco_data", "data")
 CONFIG_PATH = os.path.join(DATA_DIR, "config.yaml")
 MODEL_PATH = os.path.join(BASE_DIR, "cones_cnn.pt")
 

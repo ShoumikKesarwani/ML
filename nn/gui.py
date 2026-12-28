@@ -1,3 +1,4 @@
+import os
 import threading
 import tkinter as tk
 from tkinter import ttk
@@ -102,7 +103,8 @@ class CuberGUI:
                 current_loss = loss.item()
                 self.root.after(0, self.update_metrics, current_round, current_loss)
 
-        torch.save(self.brain.state_dict(), "cuber_brain.pth")
+        model_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cuber_brain.pth")
+        torch.save(self.brain.state_dict(), model_path)
         self.root.after(0, self.on_training_complete)
 
     def update_metrics(self, current_round, current_loss):
